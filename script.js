@@ -1,6 +1,7 @@
 // 1. pick up the magnifying glass
 const magnifyingGlass = document.querySelector(".magnifying-glass");
 const objects = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
 // 2. remember magnifying glass location
 let x = 0;
@@ -35,9 +36,12 @@ document.onkeydown = function(event) {
 
   // magnify items 
 
+  stage.className = "stage";
+
   for (const obj of objects) {
     if (x === obj.offsetLeft && y === obj.offsetTop) {
       obj.classList.add("big");
+      stage.classList.add("open-" + obj.id);
     } else {
       obj.classList.remove("big");
     }
